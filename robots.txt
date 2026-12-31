@@ -22,3 +22,5 @@ Disallow: /
 # そのほか（ふつうの検索など）は全部見てよい
 User-agent: *
 Disallow:
+
+Sitemap: https://dmo.tokyo/sitemap.xml

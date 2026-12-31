@@ -20,3 +20,5 @@ CSS、JS、`data/` を直したときは、4つのHTMLにある `?v=0101c` を�
 - `css/`、`js/`：見た目と動き。`units/` は部品ごと
 - `data/`：NEWSとリサイタルの内容
 - `images/`、`fonts/`：画像とフォント（フォントのライセンスは `fonts/LICENSE-*.txt`）
+- `sitemap.xml`：検索エンジンに渡すページの一覧。ページを増やしたら足す
+- `google6a3529658068e026.html`：Google検索の登録に使う確認用ファイル。消さない
