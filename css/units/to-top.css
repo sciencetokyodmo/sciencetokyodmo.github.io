@@ -1,0 +1,35 @@
+/* 右下の 𝄋。押すと上に戻る */
+.to-top {
+  position: fixed;
+  z-index: 30;
+  right: calc(clamp(12px, 2.8vw, 40px) + env(safe-area-inset-right, 0px));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  /* 下の色を反転させる。白い所では黒、黒いフッターでは白に見える */
+  color: #ffffff;
+  mix-blend-mode: difference;
+  cursor: pointer;
+  opacity: 0;
+  translate: 0 12px;
+  pointer-events: none;
+  transition: opacity var(--t-enter) var(--ease), translate var(--t-enter) var(--ease);
+}
+.to-top.is-shown { opacity: 1; translate: 0 0; pointer-events: auto; }
+.to-top:focus-visible { outline-color: currentColor; }
+.to-top-note { display: block; font-family: var(--f-music); font-size: 68px; line-height: 0.72; }
+.to-top-text { display: block; margin-right: -0.24em; font-family: var(--f-display); font-size: 14px; line-height: 1.6; letter-spacing: 0.24em; }
+@media (hover: hover) {
+  .to-top.is-shown:hover { translate: 0 -4px; }
+}
+
+@media (max-width: 720px) {
+  .to-top { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .to-top-note { font-size: 54px; }
+  .to-top-text { font-size: 12px; }
+}

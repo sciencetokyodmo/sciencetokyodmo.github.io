@@ -1,0 +1,57 @@
+/* 色、フォント、動きの速さはここで決める。ほかのCSSは var(--名前) で使う */
+:root {
+  color-scheme: light;
+
+  /* 色 */
+  --paper: #ffffff;        /* 背景 */
+  --band: #f4f3f2;         /* NEWSの帯 */
+  --ink: #161314;          /* 文字 */
+  --ink-soft: #3d383a;     /* 少しやわらげた文字（NEWSの文） */
+  --sub: #6d6769;          /* 補足の文字 */
+  --line: #e3dfde;         /* 区切り線 */
+  --accent: #b3241c;       /* 赤 */
+  --accent-hi: #e8402f;    /* 暗い背景の上の赤 */
+  --brass: #c9a24a;        /* 金（トップ写真の光だけ） */
+  --night: #131112;        /* フッターの黒 */
+  --on-ink: #f4f3f2;       /* 黒の上の文字 */
+  --on-ink-sub: #a59ea0;   /* 黒の上の補足 */
+  --night-line: rgba(255, 255, 255, 0.14);
+
+  /* フォント。全部 fonts/ に入れてある（css/fonts.css）。日本語は Noto Sans JP */
+  --f-display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --f-music: "Noto Music", "Segoe UI Symbol", "Apple Symbols", serif;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --f-text: var(--jp);
+  --f-label: "Helvetica Neue", Arial, "Noto Sans JP", "Hiragino Sans", sans-serif;
+
+  /* 動き */
+  --ease: cubic-bezier(0.4, 0.4, 0, 1);
+  --t-leave: 0.3s;   /* ページが消える */
+  --t-enter: 0.6s;   /* ページが現れる */
+  --t-hover: 0.2s;   /* マウスを乗せたとき */
+  --t-appear: 1.2s;  /* スクロールで現れる */
+
+  /* 左右の余白（iPhoneの横向きでも欠けない） */
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--jp);
+  font-size: 15px;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; font-weight: inherit; text-wrap: balance; }
+p { margin: 0; }
+button { font: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

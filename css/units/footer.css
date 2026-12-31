@@ -1,0 +1,42 @@
+/* フッター */
+.site-footer {
+  padding-block: 64px calc(32px + env(safe-area-inset-bottom, 0px));
+  background: var(--night);
+  color: var(--on-ink);
+}
+.footer-inner { display: grid; justify-items: center; gap: 28px; text-align: center; }
+.foot-band {
+  font-family: var(--f-display);
+  font-size: clamp(64px, 10vw, 104px);
+  line-height: 0.9;
+  letter-spacing: 0.04em;
+}
+.foot-band span { color: var(--accent-hi); }
+.foot-name { margin-top: 6px; font-size: 12px; letter-spacing: 0.12em; color: var(--on-ink-sub); }
+
+.footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 32px; }
+.footer-nav a { font-family: var(--f-display); font-size: 15px; letter-spacing: 0.14em; text-decoration: none; }
+
+/* SNS。アイコンの下に名前 */
+.footer-sns { display: flex; justify-content: center; gap: 48px; }
+.footer-sns a {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--f-display);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+}
+.footer-sns svg { width: 34px; height: 34px; }
+.footer-sns .sns-x svg { width: 30px; height: 30px; margin-block: 2px; }
+
+.copy {
+  justify-self: stretch;
+  padding-top: 18px;
+  border-top: 1px solid var(--night-line);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--on-ink-sub);
+}

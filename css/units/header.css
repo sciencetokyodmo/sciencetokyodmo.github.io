@@ -1,0 +1,162 @@
+/* ヘッダー */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 80px;   /* 高さを変えたら hero.css の 189px も直す */
+}
+
+/* 丸ロゴと団体名 */
+.brand { display: flex; align-items: center; gap: 14px; margin-right: auto; text-decoration: none; }
+.brand-logo {
+  display: block;
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--line), 0 2px 8px rgba(22, 19, 20, 0.08);
+}
+.brand-name {
+  font-family: var(--f-display);
+  font-size: 22px;
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.brand-name small {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--f-label);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--sub);
+}
+
+/* メニュー。押せる範囲はヘッダーの高さいっぱい。今いるページは下の端に赤い線 */
+.nav { display: flex; align-self: stretch; }
+.nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-inline: 16px;
+  font-family: var(--f-display);
+  font-size: 19px;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+.nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 16px; right: 16px; bottom: -1px;
+  height: 3px;
+  background: var(--accent);
+}
+.nav-live { color: var(--accent); }
+.nav-live[hidden] { display: none; }
+
+/* SNSのアイコン（Instagram、X）。スマホではメニューの中に出す */
+.header-sns { display: flex; align-items: center; margin-right: -11px; }   /* アイコンの右端を写真の端にそろえる */
+.header-sns a { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; }
+.header-sns svg { width: 26px; height: 26px; }
+.header-sns .sns-x svg { width: 23px; height: 23px; }
+
+/* ハンバーガー（スマホだけ） */
+.burger {
+  display: none;
+  position: relative;
+  width: 52px;
+  height: 52px;
+  margin-right: -8px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.burger::after {
+  content: "MENU";
+  position: absolute;
+  left: 0; right: 0; bottom: 5px;
+  font-family: var(--f-display);
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.1em;
+  text-align: center;
+}
+.burger[aria-expanded="true"]::after { content: "CLOSE"; }
+.burger span {
+  position: absolute;
+  left: 12px; right: 12px;
+  height: 2px;
+  background: currentColor;
+  transition: transform var(--t-enter) var(--ease), opacity var(--t-hover) var(--ease);
+}
+.burger span:nth-child(1) { top: 13px; }
+.burger span:nth-child(2) { top: 19px; }
+.burger span:nth-child(3) { top: 25px; }
+.burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(35deg); }
+.burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-35deg); }
+
+.mobile-menu {
+  border-top: 1px solid var(--line);
+  padding-block: 8px 20px;
+  padding-left: var(--gutter-l);
+  padding-right: var(--gutter-r);
+}
+.mobile-menu > a {
+  display: block;
+  width: fit-content;
+  padding-block: 4px;
+  font-family: var(--f-display);
+  font-size: 34px;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+.mobile-menu > a[hidden] { display: none; }
+.mobile-menu > a[aria-current="page"] {
+  text-decoration: underline 3px var(--accent);
+  text-underline-offset: 6px;
+}
+.mobile-sns { display: flex; gap: 28px; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+.mobile-sns a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  font-family: var(--f-display);
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+}
+.mobile-sns svg { width: 26px; height: 26px; }
+.mobile-sns .sns-x svg { width: 22px; height: 22px; }
+
+/* タブレットの縦など、少し狭い画面 */
+@media (max-width: 960px) {
+  .header-inner { gap: 8px; }
+  .brand { gap: 10px; }
+  .brand-logo { width: 52px; height: 52px; }
+  .brand-name { font-size: 17px; }
+  .nav a { padding-inline: 10px; font-size: 17px; }
+  .nav a[aria-current="page"]::after { left: 10px; right: 10px; }
+}
+@media (max-width: 720px) {
+  .header-inner { min-height: 66px; }
+  .nav, .header-sns { display: none; }
+  .burger { display: block; }
+  .brand-logo { width: 50px; height: 50px; }
+  .brand-name { font-size: 16px; }
+  .brand-name small { margin-bottom: 4px; font-size: 10px; }
+}

@@ -1,0 +1,94 @@
+/* リサイタルの告知 */
+.recital {
+  margin-top: 48px;
+  padding-bottom: 64px;
+  scroll-margin-top: 100px;
+}
+.recital-grid {
+  position: relative;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+  padding-block: clamp(40px, 5.6vw, 80px);
+  padding-left: calc(var(--gutter-l) + clamp(20px, 5.3vw, 76px));
+  padding-right: calc(var(--gutter-r) + clamp(20px, 5.3vw, 76px));
+}
+/* グレーの面。左右の端は上の写真とそろう */
+.recital-grid::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 var(--gutter-r) 0 var(--gutter-l);
+  background: var(--band);
+}
+.recital-body { min-width: 0; display: grid; gap: 24px; }
+.recital .label { color: var(--accent); }
+
+/* 日付、曜日、残り日数（60日前から） */
+.recital-date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.14em 0.18em;
+  font-family: var(--f-display);
+  font-size: clamp(60px, 11vw, 164px);
+  line-height: 0.86;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.recital-dow { font-size: 0.26em; letter-spacing: 0.16em; color: var(--sub); }
+.recital-count {
+  align-self: center;
+  padding: 0.1em 0.5em;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.22em;
+  letter-spacing: 0.08em;
+}
+
+.recital-name { font-size: clamp(22px, 3vw, 30px); font-weight: 900; letter-spacing: 0.02em; }
+.recital-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  margin: 0;
+  padding-top: 20px;
+  border-top: 1px solid #cfcac8;
+}
+.recital-facts div { display: grid; gap: 2px; }
+.recital-facts dt { font-size: 11px; letter-spacing: 0.2em; color: var(--sub); }
+.recital-facts dd { margin: 0; font-size: 17px; font-weight: 500; }
+.recital-note { font-size: 13px; color: var(--sub); }
+
+/* ポスター */
+.recital-poster {
+  width: 100%;
+  aspect-ratio: 1 / 1.414;
+  border: 1px solid #cfcac8;
+  background: var(--paper);
+}
+.recital-poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.recital-poster--empty {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: var(--sub);
+  font-size: 13px;
+  text-align: center;
+}
+.recital-poster--empty strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--f-display);
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+}
+
+@media (max-width: 720px) {
+  .recital-grid { grid-template-columns: minmax(0, 1fr); }
+  .recital-poster { max-width: 300px; }
+}

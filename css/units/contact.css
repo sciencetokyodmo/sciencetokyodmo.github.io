@@ -1,0 +1,48 @@
+/* CONTACT */
+/* 見出しの下の説明 */
+.contact-intro {
+  margin: 22px 0 0;
+  font-family: var(--f-text);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.7;
+  word-break: keep-all;      /* <wbr> と句読点のところだけで行を変える */
+  overflow-wrap: anywhere;
+}
+@media (max-width: 720px) { .contact-intro { margin-top: 16px; font-size: 17px; } }
+
+.contact-list { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--ink); }
+.contact-item {
+  display: grid;
+  gap: 10px;
+  padding-block: clamp(28px, 4vw, 44px);
+  border-bottom: 1px solid var(--line);
+}
+.contact-label { font-family: var(--f-display); font-size: 14px; letter-spacing: 0.2em; color: var(--accent); }
+
+/* メールアドレスと @アカウント。乗せると赤くなって下に線が伸びる */
+.contact-big {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  width: max-content;
+  max-width: 100%;
+  font-family: var(--f-display);
+  /* メールアドレスが必ず1行に収まる大きさ。アドレスを替えて長さが変わったら 14.8 を調整 */
+  font-size: min(5.8vw, 71px);
+  font-size: min(calc(100cqi / 14.8), 71px);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 3px no-repeat;
+  transition: background-size var(--t-enter) var(--ease), color var(--t-hover) var(--ease);
+}
+.contact-arrow { font-size: 0.6em; transition: translate var(--t-enter) var(--ease); }
+@media (hover: hover) {
+  .contact-big:hover { background-size: 100% 3px; color: var(--accent); }
+  .contact-big:hover .contact-arrow { translate: 8px 0; }
+}
+
+.contact-sub { display: flex; align-items: center; gap: 16px; }
+.copy-status { font-size: 12px; color: var(--accent); }

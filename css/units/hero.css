@@ -1,0 +1,115 @@
+/* トップの写真。スマホは hero-band-sp.jpg */
+.hero { padding-top: 24px; }
+.hero-frame {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  /* 写真と ♪ LIVE までが最初の1画面に収まる高さ（189px = ヘッダー、上の余白、♪ LIVE） */
+  height: calc(100vh - 189px);
+  height: calc(100svh - 189px);
+  min-height: 480px;
+  max-height: 960px;
+  background: var(--night);
+}
+
+/* 写真。1枚目に is-active を付ける */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 74%;   /* 写真の見せたい位置。写真を替えたらここを調整 */
+  opacity: 0;
+  transition: opacity 1.2s var(--ease);
+}
+.hero-slide.is-active { opacity: 1; }
+
+/* 文字を読ませるための影。左下ほど濃い */
+.hero-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(10, 8, 12, 0.6) 0%, rgba(10, 8, 12, 0.38) 28%, rgba(10, 8, 12, 0) 52%),
+    linear-gradient(0deg, rgba(10, 8, 12, 0.25) 0%, rgba(10, 8, 12, 0) 40%);
+}
+
+/* 右上の金の光 */
+.hero-glow {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(60px);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.hero-glow.brass { width: 36%; right: -8%; top: -24%; background: var(--brass); opacity: 0.18; }
+
+/* 写真の上の文字 */
+.hero-copy {
+  position: absolute;
+  z-index: 1;
+  left: clamp(16px, 4vw, 52px);
+  bottom: clamp(18px, 4.4vw, 52px);
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  color: #ffffff;
+}
+.hero-eyebrow {
+  font-family: var(--f-display);
+  font-size: clamp(12px, 1.4vw, 15px);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.hero-title {
+  font-family: var(--f-display);
+  font-size: clamp(48px, min(9.4vw, 17vh), 120px);
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 28px rgba(0, 0, 0, 0.35);
+}
+.hero-line { display: block; }
+.hero-title em { font-style: normal; color: var(--accent-hi); }
+
+/* 写真の切り替えボタン（写真が1枚なら出ない） */
+.hero-dots { position: absolute; z-index: 1; right: 16px; bottom: 16px; display: flex; gap: 8px; }
+.hero-dots button {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.hero-dots button[aria-current="true"] { background: #ffffff; }
+
+/* 下に続きがあることを知らせる ♪ */
+.scroll-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: max-content;
+  margin: 18px auto 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+.scroll-cue-note { font-family: var(--f-music); font-size: 22px; line-height: 1; animation: bob 2.4s var(--ease) infinite; }
+.scroll-cue-text { font-family: var(--f-display); font-size: 12px; letter-spacing: 0.24em; }
+@keyframes bob { 50% { transform: translateY(6px); } }
+
+/* スマホは写真と同じ縦長。ソロの人を上半分、文字を下半分に置く */
+@media (max-width: 720px) {
+  .hero-frame { aspect-ratio: 3 / 4; height: auto; min-height: 0; max-height: none; }
+  .hero-slide { object-position: 50% 50%; }
+  .hero-frame::after {
+    background: linear-gradient(0deg, rgba(10, 8, 12, 0.78) 0%, rgba(10, 8, 12, 0.45) 36%, rgba(10, 8, 12, 0) 58%);
+  }
+  .hero-title { font-size: clamp(40px, 12vw, 56px); }
+}

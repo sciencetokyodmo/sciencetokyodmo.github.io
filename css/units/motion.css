@@ -1,0 +1,34 @@
+/* 動き。「視差効果を減らす」の端末では止める */
+
+/* 1. ページ切り替え（対応していないブラウザでは普通に切り替わる） */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: var(--t-leave) var(--ease) both page-out; }
+::view-transition-new(root) { animation: var(--t-enter) var(--ease) var(--t-leave) both page-in; }
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; } }
+
+/* 2. スクロールで現れる。動かしたい要素に class="appear" を付けるだけ */
+.motion .appear {
+  opacity: 0.5;
+  translate: 0 50px;
+  transition: opacity var(--t-appear) ease-in-out 0.2s, translate var(--t-appear) ease-in-out 0.2s;
+}
+.motion .appear.is-in { opacity: 1; translate: 0 0; }
+
+/* 3. マウスを乗せたとき */
+.nav a, .brand, .btn, .text-btn, .more-link, .news-item summary,
+.footer-nav a, .footer-sns a, .header-sns a, .text-link, .mobile-menu a {
+  transition: opacity var(--t-hover) var(--ease);
+}
+@media (hover: hover) {
+  .nav a:hover, .brand:hover, .btn:hover, .text-btn:hover, .news-item summary:hover,
+  .footer-nav a:hover, .footer-sns a:hover, .header-sns a:hover, .text-link:hover { opacity: 0.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .motion .appear { opacity: 1; translate: 0 0; transition: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  .news-item details[open] .news-body, .scroll-cue-note { animation: none; }
+  .hero-slide { transition: none; }
+}

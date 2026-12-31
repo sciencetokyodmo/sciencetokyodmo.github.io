@@ -1,0 +1,68 @@
+/* ABOUT */
+.about { padding-block: 24px clamp(64px, 7vw, 96px); }
+
+/* 写真。PCは天井を切って横長に見せる */
+.about-photo { display: block; }
+.about-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.4 / 1;
+  object-fit: cover;
+  object-position: 50% 82%;   /* 写真の見せたい位置。写真を替えたらここを調整 */
+}
+
+.about-body {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px 6vw;
+  padding-top: 52px;
+}
+
+/* バンド名。このページの見出し */
+.about-name p,
+.about-name h1 { margin: 0; font-family: var(--f-display); font-weight: 400; }
+.about-name .about-name-sub { font-size: 18px; line-height: 1.2; letter-spacing: 0.16em; }
+.about-name .about-name-main { margin-block: 14px; font-size: clamp(60px, 8.6vw, 140px); line-height: 1; letter-spacing: 0.01em; }
+.about-name em { font-style: normal; color: var(--accent); }
+
+/* 紹介文。上は SCIENCE TOKYO、下は SINCE 2026 と高さをそろえる */
+.about-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  font-family: var(--f-text);
+  font-weight: 700;
+  word-break: keep-all;      /* <wbr> と句読点のところだけで行を変える */
+  overflow-wrap: anywhere;
+}
+.about-text p { margin: 0; }
+.about-text .about-key { margin-top: -0.3em; }
+.about-key { font-size: clamp(23px, 2.65vw, 43px); font-weight: 900; line-height: 1.52; letter-spacing: 0.01em; }
+.about-more { display: grid; gap: 0.5em; font-size: 19px; line-height: 1.8; }
+
+/* 基本情報の欄。左右の列はバンド名と紹介文にそろう */
+.about-list { margin: 64px 0 0; border-top: 2px solid var(--ink); font-family: var(--f-text); font-size: 17px; }
+.about-list div {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 4px 6vw;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.about-list dt { font-weight: 900; }
+.about-list dd { margin: 0; font-weight: 500; word-break: keep-all; overflow-wrap: anywhere; }
+
+@media (max-width: 720px) {
+  .about-photo img { aspect-ratio: 4 / 3; object-position: 50% 50%; }
+  .about-body { grid-template-columns: minmax(0, 1fr); padding-top: 30px; }
+  .about-name .about-name-sub { font-size: 15px; }
+  .about-name .about-name-main { font-size: min(72px, 19vw); }
+  .about-text { gap: 20px; }
+  .about-text .about-key { margin-top: 0; }
+  .about-key { font-size: min(25px, 6.6vw); line-height: 1.5; }
+  .about-more { font-size: 16px; }
+  .about-list { margin-top: 36px; font-size: 15px; }
+  .about-list div { grid-template-columns: 78px minmax(0, 1fr); gap: 16px; padding-block: 15px; }
+}

@@ -1,0 +1,121 @@
+/* どのページでも使うもの：幅、見出し、ボタン、リンク */
+
+/* ページの幅。中身は必ずこの中に入れる */
+.wrap {
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-left: var(--gutter-l);
+  padding-right: var(--gutter-r);
+}
+
+/* ヘッダー、トップの写真、リサイタル、ABOUTだけ広い幅にする。左右の端はここでそろう */
+.header-inner,
+.hero > .wrap,
+.recital > .wrap,
+.about > .wrap {
+  --gutter-l: max(clamp(16px, 2.8vw, 40px), env(safe-area-inset-left, 0px));
+  --gutter-r: max(clamp(16px, 2.8vw, 40px), env(safe-area-inset-right, 0px));
+  max-width: 1680px;
+}
+
+/* 小さい英字ラベル（FIRST RECITAL など） */
+.label {
+  font-family: var(--f-display);
+  font-size: 15px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* 見出し（大きい英字）
+   <h2 class="sec-head">NEWS</h2> */
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-family: var(--f-display);
+  font-size: clamp(44px, 7vw, 72px);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+}
+
+/* 縦書きの見出し（NEWSだけ）。左の列に置いて、スクロール中もついてくる */
+.grid-v {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 64px);
+  align-items: start;
+}
+.sec-head--v {
+  writing-mode: vertical-rl;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(48px, 6vw, 68px);
+  line-height: 1;
+  position: sticky;
+  top: 110px;
+}
+
+/* 下層ページ（ABOUT、NEWS、CONTACT）の枠 */
+.page { padding-block: clamp(48px, 8vw, 96px); }
+.page-grid { display: grid; gap: 48px; }
+.page-body { min-width: 0; display: grid; gap: 40px; }
+.page-lead {
+  max-width: 760px;
+  font-size: clamp(18px, 2.4vw, 22px);
+  font-weight: 500;
+  line-height: 1.9;
+}
+
+/* ボタン */
+.btn {
+  display: inline-block;
+  padding: 10px 26px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--jp);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+}
+
+/* 英字＋矢印のリンク（VIEW ALL NEWS → など） */
+.more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--f-display);
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+}
+.more-link span { transition: translate var(--t-enter) var(--ease); }
+@media (hover: hover) { .more-link:hover span { translate: 6px 0; } }
+
+/* 下線だけの文字ボタン（COPY など） */
+.text-btn {
+  padding: 0 0 4px;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  background: none;
+  color: var(--ink);
+  font-family: var(--f-display);
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .grid-v { grid-template-columns: minmax(0, 1fr); }
+  .sec-head--v {
+    writing-mode: horizontal-tb;
+    align-items: baseline;
+    position: static;
+    font-size: 44px;
+  }
+}
